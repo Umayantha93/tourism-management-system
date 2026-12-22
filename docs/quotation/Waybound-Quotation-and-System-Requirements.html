@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Waybound — Quotation and System Requirements</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 14mm 18mm;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      color: #0f172a;
+      font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.45;
+      background: #fff;
+    }
+
+    h1, h2, h3 { margin: 0 0 8px; line-height: 1.2; color: #0f172a; }
+    h1 { font-size: 28pt; letter-spacing: -0.03em; }
+    h2 { font-size: 16pt; color: #1d4ed8; margin-top: 0; }
+    h3 { font-size: 12.5pt; margin-top: 14px; }
+    p { margin: 0 0 10px; }
+    ul, ol { margin: 0 0 12px; padding-left: 18px; }
+    li { margin: 0 0 4px; }
+
+    .cover {
+      min-height: 250mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+    }
+
+    .brand {
+      color: #1d4ed8;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 11pt;
+    }
+
+    .cover h1 { margin-top: 18px; max-width: 150mm; }
+    .lead { font-size: 13pt; color: #334155; max-width: 150mm; }
+
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 18px;
+      margin-top: 22px;
+    }
+
+    .meta div {
+      border-top: 2px solid #1d4ed8;
+      padding-top: 8px;
+    }
+
+    .meta span {
+      display: block;
+      color: #64748b;
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .section { page-break-before: always; }
+    .keep { page-break-inside: avoid; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px;
+      font-size: 10.5pt;
+    }
+
+    th, td {
+      border: 1px solid #dbeafe;
+      padding: 7px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: #eff6ff; color: #1e3a8a; }
+
+    .price td:last-child, .price th:last-child { text-align: right; white-space: nowrap; }
+    .total td { font-weight: 700; background: #eff6ff; }
+
+    figure {
+      margin: 10px 0 16px;
+      page-break-inside: avoid;
+    }
+
+    img {
+      width: 100%;
+      border: 1px solid #dbeafe;
+      border-radius: 8px;
+      display: block;
+    }
+
+    figcaption {
+      margin-top: 5px;
+      color: #475569;
+      font-size: 9.5pt;
+    }
+
+    .note {
+      background: #eff6ff;
+      border-left: 4px solid #1d4ed8;
+      padding: 10px 12px;
+      margin: 10px 0 14px;
+    }
+
+    .footer-note {
+      color: #64748b;
+      font-size: 9.5pt;
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div>
+      <div class="brand">Waybound · Sri Lanka tourism booking desk</div>
+      <h1>Quotation and system requirements</h1>
+      <p class="lead">This document describes the Waybound website as built, the features included for the public site and each user panel, the system requirements, and the payment terms for development, maintenance, and server charges.</p>
+      <div class="meta">
+        <div><span>Prepared for</span>Client</div>
+        <div><span>Date</span>19 December 2026</div>
+        <div><span>Business email</span>umayantha93@gmail.com</div>
+        <div><span>Product</span>Waybound booking website</div>
+        <div><span>Customer prices</span>US dollars</div>
+        <div><span>Quotation currency</span>Sri Lankan rupees</div>
+      </div>
+    </div>
+    <p class="footer-note">Contact for this quotation: umayantha93@gmail.com. Screenshots in this document are taken from the working site and show the current public pages, admin desk, driver panel, and customer panel.</p>
+  </section>
+
+  <section>
+    <h2>1. Quotation and payment</h2>
+    <p>The amounts below are the commercial terms for this system. Development is a one-time charge. Maintenance and server charges are ongoing.</p>
+    <table class="price">
+      <thead>
+        <tr><th>Item</th><th>Calculation</th><th>Amount</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>System development</td>
+          <td>One-time</td>
+          <td>Rs. 220,000</td>
+        </tr>
+        <tr>
+          <td>Maintenance cost and server charges, paid monthly</td>
+          <td>Rs. 4,500 × 12</td>
+          <td>Rs. 54,000 per year</td>
+        </tr>
+        <tr>
+          <td>Maintenance cost and server charges, paid yearly</td>
+          <td>Rs. 4,000 × 12</td>
+          <td>Rs. 48,000 per year</td>
+        </tr>
+        <tr class="total">
+          <td>First year, if maintenance is paid monthly</td>
+          <td>Rs. 220,000 + Rs. 54,000</td>
+          <td>Rs. 274,000</td>
+        </tr>
+        <tr class="total">
+          <td>First year, if maintenance is paid yearly</td>
+          <td>Rs. 220,000 + Rs. 48,000</td>
+          <td>Rs. 268,000</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note">
+      Lifetime free small changes and upgrades are included. Small changes and upgrades to the delivered system remain free for the life of the site.
+    </div>
+    <ul>
+      <li>System development: <strong>Rs. 220,000</strong>.</li>
+      <li>Maintenance cost and server charges, monthly: <strong>Rs. 4,500 × 12 = Rs. 54,000</strong>.</li>
+      <li>If paying yearly: <strong>Rs. 4,000 × 12 = Rs. 48,000</strong>.</li>
+      <li>Lifetime free small changes and upgrades.</li>
+    </ul>
+    <p>Questions about this quotation can be sent to the business email <strong>umayantha93@gmail.com</strong>.</p>
+  </section>
+
+  <section class="section">
+    <h2>2. What the site includes</h2>
+    <p>Waybound is a Sri Lankan tourism booking website. Guests browse destinations and packages, then book in US dollars. The desk manages drivers, locations, packages, offers, tours, payments, reviews, and messages. Drivers see their wallet and assigned turns. Customers see their bookings, write to the desk, and share a trip after travel.</p>
+    <h3>Included in this delivery</h3>
+    <ul>
+      <li>Public website: home, locations, packages, package detail, checkout, and driver directory.</li>
+      <li>Selected public navigation marked in blue.</li>
+      <li>Moving photographs on location cards, location banners, and package banners.</li>
+      <li>A thinner packages banner with extra messages, including safe trips and quality services.</li>
+      <li>Package extras: nearby places, optional paid add-ons charged per guest, and nearby hotels with a site discount.</li>
+      <li>Live offers with a red banner, the original price, and the discounted price.</li>
+      <li>Guest checkout that can create a customer account in the same booking.</li>
+      <li>Admin panel for catalog, tours, ledger, reviews, and messages.</li>
+      <li>Driver panel for wallet, turns, and ledger.</li>
+      <li>Customer panel for bookings, messages, and trip reviews with photos.</li>
+      <li>Role-based sign-in for admin, driver, and customer.</li>
+    </ul>
+    <h3>Shown on the working site</h3>
+    <p>The current catalog uses Galle, Kandy, Ella, and Sigiriya, with packages Fort &amp; Coast, Temple Mornings, Hill Country Line, and Rock &amp; Village. Those names are sample content. The admin can add, edit, hide, or remove locations and packages.</p>
+    <figure class="keep">
+      <img src="assets/waybound-home.png" alt="Waybound home page">
+      <figcaption>Home page. Guests can open packages or locations. Prices on the site are in US dollars.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <h2>3. Public website</h2>
+    <h3>Home</h3>
+    <p>The home page introduces the desk, lists the published destinations, shows packages that are on offer, names the public drivers, and shows approved guest experiences. A visitor can move from browsing to a package page without signing in.</p>
+
+    <h3>Locations</h3>
+    <p>The Locations page lists each published destination. The top banner cycles more than one photograph. Each location card also cycles the photos stored for that place. The current section in the public menu is marked in blue.</p>
+    <figure class="keep">
+      <img src="assets/waybound-locations-banner.png" alt="Locations page with moving banner and selected menu">
+      <figcaption>Locations page. The Locations menu item is selected in blue. The banner and the cards use more than one photograph.</figcaption>
+    </figure>
+    <p>Opening a location shows its gallery, description, packages for that place, and approved experiences from past trips.</p>
+
+    <h3>Packages</h3>
+    <p>The Packages page uses a thinner banner than the other public pages. The banner moves through more than one photograph and more than one message. The messages include the trip price, safe trips and quality services, optional add-ons, and hotels around the route with a site discount.</p>
+    <figure class="keep">
+      <img src="assets/waybound-packages.png" alt="Packages page with offer cards">
+      <figcaption>Packages page. Packages is selected in blue. A live offer shows a red banner, such as 20% OFF or -$50 OFF.</figcaption>
+    </figure>
+    <p>Each package card shows the destination, length, summary, and price. When an offer is live, the card shows the red banner, the original price struck through, and the price the guest pays.</p>
+  </section>
+
+  <section class="section">
+    <h2>4. Package detail, extras, and checkout</h2>
+    <h3>Package detail</h3>
+    <p>The package page shows the destination, number of days, guest limit, description, inclusions, and departures. If an offer is live, the red banner and both prices stay visible. The guest can book from this page.</p>
+    <figure class="keep">
+      <img src="assets/waybound-package-detail.png" alt="Rock and Village package detail">
+      <figcaption>Rock &amp; Village detail. The live offer is -$50 OFF, with $840 as the price to pay and $890 as the original price.</figcaption>
+    </figure>
+
+    <h3>Places around the trip</h3>
+    <p>Each package can list nearby places a guest can see while they are there. For a Sigiriya package, that can include Habarana, where elephants can be seen, plus Pidurangala and Minneriya. These places are information on the trip. They are not a separate charge.</p>
+
+    <h3>Optional add-ons</h3>
+    <p>The admin can add optional activities, such as elephant bathing, a village lunch, or a sunrise climb. Each add-on has a price per guest in US dollars. The guest chooses add-ons at checkout. The charge is added to the same bill.</p>
+
+    <h3>Nearby hotels</h3>
+    <p>The admin can list hotels near the route and a discount percent for booking the room through the site. The desk arranges that discount. The room price is recorded on the booking and is not added to the trip bill.</p>
+    <figure class="keep">
+      <img src="assets/waybound-package-extras.png" alt="Package inclusions, nearby places, and add-ons">
+      <figcaption>Package detail continued. Included items, places around the trip, and optional add-ons with a per-guest price.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <h2>5. Checkout and the driver directory</h2>
+    <h3>Checkout</h3>
+    <p>Checkout collects the departure, guest count, travel date, optional add-ons, and an optional hotel. A guest who is not signed in also enters name, email, phone, and a password. The booking and the new customer account are saved together. A signed-in customer books from the existing account. Payment is recorded as card or bank transfer, with a booking reference and a payment reference. Amounts are in US dollars.</p>
+    <figure class="keep">
+      <img src="assets/waybound-checkout.png" alt="Checkout with add-on and hotel discount">
+      <figcaption>Checkout for Rock &amp; Village. Elephant bathing is selected. Habarana Lodge shows 10% off through the desk. The hotel discount is mentioned and is not added to this bill.</figcaption>
+    </figure>
+    <div class="note">Checkout records the payment method and the amount on the booking. A live card-processor connection is outside this delivery. The desk can see the recorded payment in the admin ledger.</div>
+
+    <h3>Public drivers</h3>
+    <p>The Drivers page shows each active driver as a photo, a name, and a star rating. Email, phone, license, biography, and earnings stay on the desk and are not shown to the public.</p>
+    <figure class="keep">
+      <img src="assets/waybound-drivers.png" alt="Public drivers page">
+      <figcaption>Public drivers page. Drivers is selected in blue. The public card is limited to photo, name, and rating.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <h2>6. Admin panel</h2>
+    <p>The admin signs in and opens the desk at <strong>/admin</strong>. The sidebar covers Overview, Drivers, Locations, Packages, Offers, Tours, Ledger, Reviews, and Messages. Only an admin account can open these pages.</p>
+    <figure class="keep">
+      <img src="assets/waybound-admin.png" alt="Admin desk overview">
+      <figcaption>Admin overview. Revenue, unpaid driver balances, reviews waiting, tours in motion, and the latest payments.</figcaption>
+    </figure>
+
+    <h3>Overview</h3>
+    <p>The overview is the daily picture of the desk: customer revenue, unpaid driver balances, reviews waiting for a decision, tours currently in motion, and the latest payments with guest, package, reference, and amount.</p>
+
+    <h3>Drivers</h3>
+    <p>The admin can add a driver, edit the driver record, upload a photo, and remove a driver. The desk record includes the details the public card does not show, including contact information and the current balance in US dollars.</p>
+
+    <h3>Locations</h3>
+    <p>The admin can create, edit, publish, hide, or delete a destination. Each location has a name, region, summary, description, and cover photo. More than one extra photo can be added. Those photos join the public location card and the location banner, and they move.</p>
+
+    <h3>Packages</h3>
+    <p>The admin can create, edit, publish, hide, or delete a package. The form holds the location, name, summary, description, days, price, guest limit, inclusions, cover photo, and gallery photos. Gallery photos join the package banner.</p>
+    <figure class="keep">
+      <img src="assets/waybound-admin-packages.png" alt="Admin packages list">
+      <figcaption>Admin packages. Each package shows destination, days, price, publish state, nearby places, add-ons, hotels, and any live offer.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <h2>7. Admin package extras</h2>
+    <p>When creating or editing a package, the admin can add the extras that appear on the public package page and at checkout.</p>
+    <h3>Places around</h3>
+    <p>Each nearby place has a name and a short note about what the guest can see or do there. Example: Habarana, where elephants can be seen.</p>
+    <figure class="keep">
+      <img src="assets/waybound-admin-package-form.png" alt="Admin package form places around">
+      <figcaption>Package form. Days, price, guests, inclusions, and places around, including Habarana.</figcaption>
+    </figure>
+    <h3>Add-ons</h3>
+    <p>Each add-on has a name, a description, and a price per guest in US dollars. The guest can include it at checkout. The amount is added to the trip bill.</p>
+    <figure class="keep">
+      <img src="assets/waybound-admin-package-addons.png" alt="Admin package add-ons">
+      <figcaption>Package form add-ons. Elephant bathing is priced at $45.00 per guest.</figcaption>
+    </figure>
+    <h3>Hotels nearby</h3>
+    <p>Each hotel has a name, a short note, and a discount percent. If the guest books the room through the site, the desk arranges that discount. The room is not added to the trip price.</p>
+    <figure class="keep">
+      <img src="assets/waybound-admin-package-hotels.png" alt="Admin package hotels">
+      <figcaption>Package form hotels. Habarana Lodge is set to a 10% discount when booked through the site.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <h2>8. Admin offers, tours, ledger, reviews, and messages</h2>
+    <h3>Offers</h3>
+    <p>The admin can create an offer on a package as a percentage or a fixed US dollar amount, with a start date and an end date. While the offer is live, the public package shows the red banner and the reduced price. When the dates end, the package returns to the original price.</p>
+
+    <h3>Tours</h3>
+    <p>The admin creates a departure for a package, with dates, capacity, status, and notes. A tour can be draft, scheduled, in progress, completed, or cancelled. On the tour page the admin assigns a driver to a turn and sets the turn status. Completing a turn credits that driver’s ledger once, in US dollars.</p>
+    <figure class="keep">
+      <img src="assets/waybound-admin-tours.png" alt="Admin tours list">
+      <figcaption>Admin tours. Each departure shows the package, dates, number of driver turns, and status. A new tour is created on the same page.</figcaption>
+    </figure>
+
+    <h3>Ledger</h3>
+    <p>The ledger shows customer revenue, outstanding driver balances, and payouts already settled. Incoming payments list the guest, booking, method, and amount. The admin records a payout to a driver with an amount and a note. The payout and the driver balance are updated together.</p>
+    <figure class="keep">
+      <img src="assets/waybound-admin-ledger.png" alt="Admin ledger">
+      <figcaption>Admin ledger. Revenue, outstanding balances, settled payouts, incoming payments, and the payout form.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <h2>9. Admin reviews and messages</h2>
+    <h3>Reviews</h3>
+    <p>A customer review stays pending until the admin approves or hides it. An approved review can appear on the public site and updates the driver rating once. The admin can read the comment and the uploaded photos before deciding.</p>
+    <figure class="keep">
+      <img src="assets/waybound-admin-reviews.png" alt="Admin reviews">
+      <figcaption>Admin reviews. The desk can approve or hide a guest experience, including the star rating and photos.</figcaption>
+    </figure>
+
+    <h3>Messages</h3>
+    <p>Customers write to the desk from their panel. The admin opens the thread and replies. The conversation stays attached to that customer.</p>
+    <figure class="keep">
+      <img src="assets/waybound-admin-message-thread.png" alt="Admin message thread">
+      <figcaption>Admin messages. The desk reads the customer thread and sends a reply.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <h2>10. Driver panel</h2>
+    <p>A driver signs in and opens <strong>/driver</strong>. The sidebar shows Wallet, Turns, and Ledger. Availability and Live tracking appear in the sidebar with a Soon label. Those two items are reserved for later work and are not part of this delivery.</p>
+
+    <h3>Wallet</h3>
+    <p>The wallet shows the current balance in US dollars, the number of completed turns, the number of upcoming turns, and the recent ledger. A completed turn appears as a credit. A settlement appears as a payout. The balance is the amount still owed to the driver.</p>
+    <figure class="keep">
+      <img src="assets/waybound-driver-wallet.png" alt="Driver wallet">
+      <figcaption>Driver wallet. Balance, completed turns, upcoming turns, and recent credit and payout entries.</figcaption>
+    </figure>
+
+    <h3>Turns</h3>
+    <p>The turns list shows each assignment: the tour, the package, the dates, the status, and the payout. When the desk marks the turn complete, the payout is credited and shown as credited.</p>
+    <figure class="keep">
+      <img src="assets/waybound-driver-turns.png" alt="Driver turns">
+      <figcaption>Driver turns. The assigned departure, dates, status, and payout.</figcaption>
+    </figure>
+
+    <h3>Ledger</h3>
+    <p>The driver ledger lists every credit and payout, with the running balance. The driver can see the same money the admin sees for that driver, and cannot change it.</p>
+    <figure class="keep">
+      <img src="assets/waybound-driver-ledger.png" alt="Driver ledger">
+      <figcaption>Driver ledger. Current balance and the dated credit and payout history.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <h2>11. Customer panel</h2>
+    <p>A customer signs in, or is registered during checkout, and opens <strong>/customer</strong>. The sidebar shows Overview, Bookings, Messages, and Experiences.</p>
+
+    <h3>Overview</h3>
+    <p>The overview lists the customer’s trips, with the booking reference, package, date, guest count, amount paid, any add-ons, and any hotel discount arranged by the desk.</p>
+    <figure class="keep">
+      <img src="assets/waybound-customer-overview.png" alt="Customer overview">
+      <figcaption>Customer overview. The trip card shows Rock &amp; Village, elephant bathing, and Habarana Lodge at 10% off.</figcaption>
+    </figure>
+
+    <h3>Bookings</h3>
+    <p>The bookings page keeps the same trip with the payment method, payment reference, offer label, add-ons, and stay. After the travel date, the customer can leave a review from this page if no review has been sent yet.</p>
+    <figure class="keep">
+      <img src="assets/waybound-customer-bookings.png" alt="Customer bookings">
+      <figcaption>Customer bookings. The confirmed trip shows the add-on, the hotel discount arranged by the desk, and the amount paid.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <h2>12. Customer messages and experiences</h2>
+    <h3>Messages</h3>
+    <p>The customer starts a conversation with a subject and a message, then continues the thread after the desk replies.</p>
+    <figure class="keep">
+      <img src="assets/waybound-customer-messages.png" alt="Customer messages">
+      <figcaption>Customer messages. A new conversation is started from this page.</figcaption>
+    </figure>
+
+    <h3>Experiences</h3>
+    <p>After a confirmed or completed trip whose travel date is today or earlier, the customer can rate the trip from 1 to 5, write a comment, and upload 10 to 15 photos. Each photo must be 5 MB or smaller. The review stays with the customer until the admin approves or hides it. An approved review can appear on the public site.</p>
+    <figure class="keep">
+      <img src="assets/waybound-customer-review.png" alt="Customer review form">
+      <figcaption>Share the trip. The customer chooses the booking, a star rating, a comment, and 10 to 15 photos.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <h2>13. Accounts and access</h2>
+    <table>
+      <thead>
+        <tr><th>Who</th><th>What they can do</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Guest</td>
+          <td>Browse locations, packages, and public drivers. Book a package. A first booking can create the customer account.</td>
+        </tr>
+        <tr>
+          <td>Customer</td>
+          <td>See own bookings, message the desk, and share a trip with photos after travel.</td>
+        </tr>
+        <tr>
+          <td>Driver</td>
+          <td>See own wallet, assigned turns, and ledger. Public visitors never see driver contact details or earnings.</td>
+        </tr>
+        <tr>
+          <td>Admin</td>
+          <td>Manage drivers, locations, packages, offers, tours, payouts, reviews, and messages.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>A signed-in user who opens another role’s panel is refused. A guest who opens a panel is sent to sign in. New public registration always creates a customer account. Driver and admin accounts are created by the desk.</p>
+    <p>Sign-in uses email and password. Password-reset screens are not part of this delivery.</p>
+  </section>
+
+  <section class="section">
+    <h2>14. System requirements</h2>
+    <h3>For the business and the people using the site</h3>
+    <ul>
+      <li>A current web browser on a computer or phone: Chrome, Safari, Edge, or Firefox.</li>
+      <li>An internet connection to open the public site and the three panels.</li>
+      <li>Admin, driver, and customer accounts issued for the people who will use those panels.</li>
+      <li>Photographs for locations, packages, drivers, and customer reviews. Review photos are 10 to 15 files, each 5 MB or smaller, in JPG, PNG, or WebP.</li>
+      <li>Package prices, add-on prices, and driver payouts entered in US dollars.</li>
+    </ul>
+
+    <h3>For hosting the website</h3>
+    <ul>
+      <li>A web server that can run PHP 8.3 or newer.</li>
+      <li>The Laravel application, with the built website files.</li>
+      <li>A database. The current build uses SQLite and can be pointed at MySQL.</li>
+      <li>Writable storage for uploaded photos, and a public link to that storage.</li>
+      <li>HTTPS on the live domain.</li>
+      <li>Enough disk for the catalog photos and the review photos customers upload.</li>
+    </ul>
+    <div class="note">Monthly or yearly maintenance and server charges in this quotation cover keeping the site hosted and maintained. The amounts are Rs. 4,500 per month, or Rs. 4,000 per month when paid yearly.</div>
+
+    <h3>What the software is built with</h3>
+    <table>
+      <thead>
+        <tr><th>Part</th><th>Requirement</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Application</td><td>Laravel 13, PHP 8.3 or newer</td></tr>
+        <tr><td>Website screens</td><td>React, TypeScript, and Inertia</td></tr>
+        <tr><td>Styling</td><td>Blue interface. Red is used for live offer banners.</td></tr>
+        <tr><td>Money on the site</td><td>US dollars for customer prices and driver payouts</td></tr>
+        <tr><td>Money in this quotation</td><td>Sri Lankan rupees</td></tr>
+        <tr><td>Payments recorded at checkout</td><td>Card or bank transfer, stored with the booking</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>15. Scope notes</h2>
+    <p>The following items are visible or prepared, and they are outside the working features of this delivery:</p>
+    <ul>
+      <li>Driver Availability and Live tracking. Both appear in the driver sidebar with a Soon label.</li>
+      <li>Password-reset screens.</li>
+      <li>Automatic booking email. The site records the booking; it does not send a booking email.</li>
+      <li>A live card-processor connection. Checkout records card or bank transfer against the booking.</li>
+    </ul>
+    <p>Lifetime free small changes and upgrades cover small changes and upgrades to the delivered system. A new module, such as live driver tracking or a live card processor, would be agreed separately if the client asks for it.</p>
+  </section>
+
+  <section class="section">
+    <h2>16. Summary for the client</h2>
+    <p>Waybound gives the business a public Sri Lanka booking site and three working panels. Guests can browse moving destination and package photographs, see a live offer, read nearby places, add a paid activity, and note a hotel discount. The admin runs the catalog, the tours, the money, the reviews, and the messages. The driver sees the wallet and the turns. The customer sees the booking, writes to the desk, and shares the trip.</p>
+    <table class="price">
+      <thead>
+        <tr><th>Payment</th><th>Amount</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>System development</td><td>Rs. 220,000</td></tr>
+        <tr><td>Maintenance and server, monthly (Rs. 4,500 × 12)</td><td>Rs. 54,000</td></tr>
+        <tr><td>Maintenance and server, if paying yearly (Rs. 4,000 × 12)</td><td>Rs. 48,000</td></tr>
+        <tr class="total"><td>Small changes and upgrades</td><td>Lifetime free</td></tr>
+      </tbody>
+    </table>
+    <p>Business email: <strong>umayantha93@gmail.com</strong></p>
+    <p class="footer-note">Waybound quotation and system requirements · 19 December 2026</p>
+  </section>
+</body>
+</html>
