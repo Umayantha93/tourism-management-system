@@ -22,8 +22,9 @@ export default function Login() {
     return (
         <PublicLayout>
             <Head title="Sign in" />
+            <div className="bg-[var(--paper)]">
             <form onSubmit={submit} className="mx-auto max-w-md space-y-4 px-4 py-12">
-                <h1 className="text-3xl font-semibold">Sign in</h1>
+                <h1 className="font-display text-4xl">Sign in</h1>
                 <Field label="Email" error={form.errors.email}>
                     <Input type="email" value={form.data.email} onChange={(event) => form.setData('email', event.target.value)} autoComplete="username" />
                 </Field>
@@ -47,6 +48,7 @@ export default function Login() {
                     </ul>
                 </div>
             </form>
+            </div>
         </PublicLayout>
     );
 }

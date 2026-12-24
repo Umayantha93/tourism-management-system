@@ -28,6 +28,7 @@ export interface PackageCardData {
     slug: string;
     summary: string;
     duration_days: number;
+    max_guests: number;
     cover_url: string | null;
     frames: string[];
     location: { name: string; slug: string };
@@ -75,7 +76,6 @@ export interface BookingExtra {
 
 export interface PackageDetail extends PackageCardData {
     description: string;
-    max_guests: number;
     inclusions: string[];
     images: GalleryImage[];
     sights: PackageSight[];
@@ -327,6 +327,7 @@ export interface CheckoutPageProps {
     guest: boolean;
     blocked: boolean;
     account: { name: string; email: string } | null;
+    prefill: { travel_date: string | null; guests: number };
 }
 
 export interface AdminDashboardProps {

@@ -2,18 +2,20 @@
 
 Product focus: **Sri Lankan** destinations. Customer payments and driver payouts are **US dollars**. The interface uses blue, with red reserved for live offer banners.
 
-Seeded places: Galle, Kandy, Ella, Sigiriya (`database/seeders/CatalogSeeder.php`).
+Seeded places: Galle, Mirissa, Kandy, Ella, Sigiriya (`database/seeders/CatalogSeeder.php`).
 
 ## Public site
 
 | Feature | Status |
 |---|---|
 | Home with locations, packages, approved experiences, and drivers | [Done] |
+| Home hero, destination photographs, and a Book a trip calendar that opens checkout with the chosen date and guests | [Done] |
 | Location galleries and past experiences | [Done] |
 | Package cards and detail: red offer banner, struck original price, discounted USD price | [Done] |
 | Package sights, optional add-ons with a per-guest charge, and nearby hotels with a site discount | [Done] |
 | Location and package banners cycle more than one photograph; location cards do the same | [Done] |
 | Public nav marks the current section in blue | [Done] |
+| Public pages use the torn-paper travel layout, serif headlines, and local destination photographs | [Done] |
 | Public drivers: photo, name, star rating only | [Done] |
 | Guest checkout that registers a customer inside the booking transaction | [Done] |
 

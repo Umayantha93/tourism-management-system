@@ -16,8 +16,9 @@ export default function Register() {
     return (
         <PublicLayout>
             <Head title="Create account" />
+            <div className="bg-[var(--paper)]">
             <form onSubmit={submit} className="mx-auto max-w-md space-y-4 px-4 py-12">
-                <h1 className="text-3xl font-semibold">Create a customer account</h1>
+                <h1 className="font-display text-4xl">Create a customer account</h1>
                 <Field label="Name" error={form.errors.name}>
                     <Input value={form.data.name} onChange={(event) => form.setData('name', event.target.value)} />
                 </Field>
@@ -40,6 +41,7 @@ export default function Register() {
                     Already booked? <Link href="/login">Sign in</Link>
                 </p>
             </form>
+            </div>
         </PublicLayout>
     );
 }

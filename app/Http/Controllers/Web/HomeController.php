@@ -16,14 +16,13 @@ class HomeController extends Controller
 {
     public function __invoke(): Response
     {
-        $locations = Location::query()->published()->with('images')->latest()->take(4)->get();
+        $locations = Location::query()->published()->with('images')->orderBy('name')->get();
 
         $packages = Package::query()
             ->published()
             ->with(['location', 'offers', 'images'])
             ->get()
             ->sortByDesc(fn (Package $package) => $package->has_active_offer)
-            ->take(4)
             ->values();
 
         $experiences = Experience::query()

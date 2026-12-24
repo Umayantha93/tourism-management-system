@@ -6,13 +6,13 @@ import type { LocationsIndexProps } from '@/types';
 
 export default function LocationsIndex({ locations }: LocationsIndexProps) {
     const catalog = [...new Set(locations.flatMap((location) => location.frames))];
-    const photos = catalog.length > 0 ? ['/images/locations-hero.jpg', ...catalog] : ['/images/locations-hero.jpg'];
+    const photos = catalog.length > 0 ? ['/images/destinations/mirissa-aerial.jpg', ...catalog] : ['/images/destinations/mirissa-aerial.jpg'];
     const slides: HeroSlide[] = [
         {
             images: photos,
             eyebrow: 'Sri Lanka',
             title: 'Where the trips actually go.',
-            text: 'Galle, Kandy, Ella, and Sigiriya. Each place keeps its own gallery and the notes guests left after they got home.',
+            text: 'Mirissa, Galle, Kandy, Ella, and Sigiriya. Each place keeps its own gallery and the notes guests left after they got home.',
         },
         {
             images: cycleImages(photos, 1),
@@ -32,30 +32,32 @@ export default function LocationsIndex({ locations }: LocationsIndexProps) {
         <PublicLayout>
             <Head title="Locations" />
             <PageHero slides={slides} />
-            <div className="mx-auto max-w-6xl px-4 py-12">
-                <div className="grid gap-5 sm:grid-cols-2">
-                    {locations.map((location) => (
-                        <Link key={location.id} href={`/locations/${location.slug}`} className="group overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-                            {location.frames.length > 0 ? (
-                                <div className="aspect-[16/9] overflow-hidden">
-                                    <ImageReel
-                                        images={location.frames}
-                                        alt={location.name}
-                                        className="h-full w-full transition duration-500 group-hover:scale-[1.03]"
-                                        interval={4500}
-                                        delay={(location.id % 4) * 700}
-                                    />
+            <div className="bg-[var(--paper)]">
+                <div className="mx-auto max-w-6xl px-4 py-12">
+                    <div className="grid gap-5 sm:grid-cols-2">
+                        {locations.map((location) => (
+                            <Link key={location.id} href={`/locations/${location.slug}`} className="group overflow-hidden rounded-[1.6rem] bg-white shadow-sm ring-1 ring-black/5">
+                                {location.frames.length > 0 ? (
+                                    <div className="aspect-[16/9] overflow-hidden">
+                                        <ImageReel
+                                            images={location.frames}
+                                            alt={location.name}
+                                            className="h-full w-full transition duration-500 group-hover:scale-[1.03]"
+                                            interval={4500}
+                                            delay={(location.id % 4) * 700}
+                                        />
+                                    </div>
+                                ) : null}
+                                <div className="space-y-2 p-5">
+                                    <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                                        {location.region}, {location.country}
+                                    </p>
+                                    <h2 className="font-display text-3xl group-hover:text-primary">{location.name}</h2>
+                                    <p className="text-sm text-muted-foreground">{location.summary}</p>
                                 </div>
-                            ) : null}
-                            <div className="space-y-2 p-5">
-                                <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                                    {location.region}, {location.country}
-                                </p>
-                                <h2 className="text-2xl font-semibold group-hover:text-primary">{location.name}</h2>
-                                <p className="text-sm text-muted-foreground">{location.summary}</p>
-                            </div>
-                        </Link>
-                    ))}
+                            </Link>
+                        ))}
+                    </div>
                 </div>
             </div>
         </PublicLayout>

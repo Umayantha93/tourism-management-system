@@ -15,20 +15,30 @@ class CatalogSeeder extends Seeder
         $galle = $this->location('Galle', 'galle', 'Southern Province', 'Sri Lanka', 'Fort walls, ramparts at dusk, and a coast road that takes its time.', 'A week between the Dutch fort, a quiet bay, and a driver who knows which monsoon showers are worth waiting out.', Photos::GALLE, [
             Photos::GALLE_STREET,
             Photos::GALLE,
+            Photos::MIRISSA,
+        ]);
+
+        $this->location('Mirissa', 'mirissa', 'Southern Province', 'Sri Lanka', 'A wide bay, Coconut Tree Hill, and a coast that stays close to the water.', 'Mornings on the sand, a short climb to the palms, and a driver who knows when the whales are worth the early boat.', Photos::MIRISSA, [
+            Photos::MIRISSA,
+            Photos::MIRISSA_BAY,
+            Photos::MIRISSA_COCONUT,
         ]);
 
         $kandy = $this->location('Kandy', 'kandy', 'Central Province', 'Sri Lanka', 'The lake, early temple hours, and tea country just beyond the city.', 'Neighborhood walks before the coaches arrive, a morning at the Temple of the Tooth, and evenings left open on purpose.', Photos::KANDY, [
             Photos::KANDY,
-            Photos::ELLA,
+            Photos::KANDY_LAKE,
+            Photos::KANDY_VIEW,
         ]);
 
         $ella = $this->location('Ella', 'ella', 'Uva Province', 'Sri Lanka', 'Tea hills, the gap, and a train that earns the slow timetable.', 'A hill-country stay built around weather windows: the Nine Arch view, short walks, and a driver who knows when the road is clearer than the rail.', Photos::ELLA, [
             Photos::ELLA,
-            Photos::GALLE_STREET,
+            Photos::ELLA_TRAIN,
+            Photos::TEA_HILLS,
         ]);
 
         $sigiriya = $this->location('Sigiriya', 'sigiriya', 'North Central Province', 'Sri Lanka', 'The lion rock, village tanks, and one unhurried climb.', 'A compact cultural stay: the fortress in the cool hours, a village lunch, and a last morning with nowhere to be.', Photos::SIGIRIYA, [
             Photos::SIGIRIYA,
+            Photos::ELEPHANTS,
             Photos::SIGIRIYA_AERIAL,
         ]);
 
@@ -40,7 +50,7 @@ class CatalogSeeder extends Seeder
             'days' => 7,
             'price' => '2480.00',
             'guests' => 8,
-            'images' => [Photos::GALLE, Photos::GALLE_STREET],
+            'images' => [Photos::GALLE, Photos::MIRISSA, Photos::GALLE_STREET],
             'inclusions' => ['Galle fort hotel, breakfast included', 'Private coast transfer', 'Rampart walk with a guide', 'One boat afternoon'],
             'sights' => [
                 ['name' => 'Unawatuna', 'summary' => 'A bay swim a short ride from the ramparts.'],
@@ -65,7 +75,7 @@ class CatalogSeeder extends Seeder
             'days' => 6,
             'price' => '1860.00',
             'guests' => 6,
-            'images' => [Photos::KANDY, Photos::ELLA],
+            'images' => [Photos::KANDY, Photos::KANDY_LAKE, Photos::TEA_HILLS],
             'inclusions' => ['Kandy guesthouse', 'Temple of the Tooth morning', 'Private hill transfer', 'Tea appointment'],
             'sights' => [
                 ['name' => 'Peradeniya', 'summary' => 'The botanical gardens on a slow afternoon.'],
@@ -90,7 +100,7 @@ class CatalogSeeder extends Seeder
             'days' => 8,
             'price' => '3240.00',
             'guests' => 10,
-            'images' => [Photos::ELLA, Photos::KANDY],
+            'images' => [Photos::ELLA, Photos::ELLA_TRAIN, Photos::TEA_HILLS],
             'inclusions' => ['Ella lodge nights', 'Hill transfers', 'Nine Arch morning', 'Weather buffer day'],
             'sights' => [
                 ['name' => "Little Adam's Peak", 'summary' => 'A short walk above the town.'],
@@ -115,7 +125,7 @@ class CatalogSeeder extends Seeder
             'days' => 5,
             'price' => '890.00',
             'guests' => 8,
-            'images' => [Photos::SIGIRIYA, Photos::SIGIRIYA_AERIAL],
+            'images' => [Photos::SIGIRIYA, Photos::ELEPHANTS, Photos::SIGIRIYA_AERIAL],
             'inclusions' => ['Garden stay breakfasts', 'Sigiriya early climb', 'Village tank visit', 'Airport transfer'],
             'sights' => [
                 ['name' => 'Habarana', 'summary' => 'Elephants can be seen at the tanks and the forest edge.'],

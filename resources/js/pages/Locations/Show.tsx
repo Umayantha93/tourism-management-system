@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import { ExperienceGallery } from '@/components/ExperienceGallery';
 import { ImageReel } from '@/components/ImageReel';
 import { PackageCard } from '@/components/PackageCard';
@@ -11,13 +11,14 @@ export default function LocationShow({ location, packages, experiences }: Locati
     return (
         <PublicLayout>
             <Head title={location.name} />
+            <div className="bg-[var(--paper)]">
             <div className="mx-auto max-w-6xl space-y-10 px-4 py-10">
                 <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
                     <div className="space-y-4">
                         <p className="text-xs uppercase tracking-[0.16em] text-primary">
                             {location.region}, {location.country}
                         </p>
-                        <h1 className="text-4xl font-semibold tracking-tight">{location.name}</h1>
+                        <h1 className="font-display text-5xl tracking-tight">{location.name}</h1>
                         <p className="text-lg leading-8 text-muted-foreground">{location.description}</p>
                     </div>
                     {frames.length > 0 ? <ImageReel images={frames} alt={location.name} className="aspect-[4/3] w-full rounded-2xl" /> : null}
@@ -30,7 +31,16 @@ export default function LocationShow({ location, packages, experiences }: Locati
                     </div>
                 ) : null}
                 <section className="space-y-4">
-                    <h2 className="text-2xl font-semibold">Packages</h2>
+                    <h2 className="font-display text-3xl">Packages</h2>
+                    {packages.length === 0 ? (
+                        <p className="text-sm text-muted-foreground">
+                            No package is based in this place yet.{' '}
+                            <Link href="/packages" className="text-primary">
+                                Browse the full list
+                            </Link>
+                            .
+                        </p>
+                    ) : null}
                     <div className="grid gap-5 md:grid-cols-2">
                         {packages.map((item) => (
                             <PackageCard key={item.id} item={item} />
@@ -44,6 +54,7 @@ export default function LocationShow({ location, packages, experiences }: Locati
                         <ExperienceGallery key={experience.id} experience={experience} />
                     ))}
                 </section>
+            </div>
             </div>
         </PublicLayout>
     );

@@ -14,6 +14,9 @@ export default defineConfig({
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600, 700],
                 }),
+                bunny('Playfair Display', {
+                    weights: [500, 600, 700],
+                }),
             ],
         }),
         react(),

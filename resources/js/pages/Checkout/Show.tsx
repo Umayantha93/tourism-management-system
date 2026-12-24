@@ -13,13 +13,13 @@ import { dateLabel, money, moneyExact } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { CheckoutPageProps } from '@/types';
 
-export default function CheckoutShow({ package: item, guest, blocked, account }: CheckoutPageProps) {
+export default function CheckoutShow({ package: item, guest, blocked, account, prefill }: CheckoutPageProps) {
     const firstDeparture = item.departures[0];
     const form = useForm({
         package_id: item.id,
-        tour_id: firstDeparture ? String(firstDeparture.id) : '',
-        guests: 1,
-        travel_date: firstDeparture?.departs_on ?? '',
+        tour_id: prefill.travel_date ? '' : firstDeparture ? String(firstDeparture.id) : '',
+        guests: prefill.guests,
+        travel_date: prefill.travel_date ?? firstDeparture?.departs_on ?? '',
         payment_method: 'card',
         notes: '',
         activity_ids: [] as number[],
@@ -54,11 +54,12 @@ export default function CheckoutShow({ package: item, guest, blocked, account }:
     return (
         <PublicLayout>
             <Head title={`Book ${item.name}`} />
+            <div className="bg-[var(--paper)]">
             <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[0.9fr_1.1fr]">
                 <aside className="space-y-4">
                     {item.pricing.has_active_offer && item.pricing.offer_label ? <OfferBanner label={item.pricing.offer_label} className="rounded-lg" /> : null}
                     {item.cover_url ? <img src={item.cover_url} alt="" className="aspect-[4/3] w-full rounded-2xl object-cover" /> : null}
-                    <h1 className="text-3xl font-semibold">{item.name}</h1>
+                    <h1 className="font-display text-4xl">{item.name}</h1>
                     <PriceTag pricing={item.pricing} />
                     <p className="text-sm text-muted-foreground">
                         {money(perGuest)} per guest · {form.data.guests} guest{form.data.guests === 1 ? '' : 's'}
@@ -204,6 +205,7 @@ export default function CheckoutShow({ package: item, guest, blocked, account }:
                         Pay and confirm
                     </Button>
                 </form>
+            </div>
             </div>
         </PublicLayout>
     );

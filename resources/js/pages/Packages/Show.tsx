@@ -13,6 +13,7 @@ export default function PackageShow({ package: item, experiences }: PackageShowP
     return (
         <PublicLayout>
             <Head title={item.name} />
+            <div className="bg-[var(--paper)]">
             <div className="mx-auto max-w-6xl space-y-10 px-4 py-10">
                 {item.pricing.has_active_offer && item.pricing.offer_label ? <OfferBanner label={item.pricing.offer_label} className="rounded-lg text-sm" /> : null}
                 <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
@@ -20,7 +21,7 @@ export default function PackageShow({ package: item, experiences }: PackageShowP
                         <p className="text-xs uppercase tracking-[0.16em] text-primary">
                             {item.location.name} · {item.duration_days} days · up to {item.max_guests} guests
                         </p>
-                        <h1 className="text-4xl font-semibold tracking-tight">{item.name}</h1>
+                        <h1 className="font-display text-5xl tracking-tight">{item.name}</h1>
                         <PriceTag pricing={item.pricing} />
                         <p className="text-lg leading-8 text-muted-foreground">{item.description}</p>
                         <Button asChild>
@@ -114,6 +115,7 @@ export default function PackageShow({ package: item, experiences }: PackageShowP
                         <ExperienceGallery key={experience.id} experience={experience} />
                     ))}
                 </section>
+            </div>
             </div>
         </PublicLayout>
     );

@@ -53,6 +53,7 @@ final class Payload
             'slug' => $package->slug,
             'summary' => $package->summary,
             'duration_days' => $package->duration_days,
+            'max_guests' => $package->max_guests,
             'cover_url' => $package->coverUrl(),
             'frames' => self::packageFrames($package),
             'location' => [
@@ -71,7 +72,6 @@ final class Payload
         return [
             ...self::packageCard($package),
             'description' => $package->description,
-            'max_guests' => $package->max_guests,
             'inclusions' => $package->inclusions ?? [],
             'images' => $package->images->map(fn ($image) => [
                 'id' => $image->id,

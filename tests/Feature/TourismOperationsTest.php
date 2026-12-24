@@ -61,6 +61,21 @@ class TourismOperationsTest extends TestCase
         $this->assertSame('-$50 OFF', $price->offerLabel);
     }
 
+    public function test_checkout_prefills_the_date_and_guests_from_the_home_booking(): void
+    {
+        $this->withoutVite();
+
+        $package = $this->package('800.00');
+        $date = now()->addDays(12)->toDateString();
+
+        $this->get('/packages/'.$package->slug.'/checkout?travel_date='.$date.'&guests=3')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('Checkout/Show')
+                ->where('prefill.travel_date', $date)
+                ->where('prefill.guests', 3));
+    }
+
     public function test_guest_checkout_registers_a_customer_and_records_payment(): void
     {
         $package = $this->package('800.00');

@@ -10,18 +10,18 @@ Health check `GET /up` is registered in `bootstrap/app.php` and does not render 
 
 | Method | URI | Name | Handler | Page | Props |
 |---|---|---|---|---|---|
-| GET | `/` | `home` | `Web\HomeController` | `Home` | `HomePageProps` |
+| GET | `/` | `home` | `Web\HomeController` | `Home` | `HomePageProps` (`locations`, `packages`, `experiences`, `drivers`) |
 | GET | `/locations` | `locations.index` | `Web\LocationController@index` | `Locations/Index` | `locations: LocationCard[]` |
 | GET | `/locations/{location:slug}` | `locations.show` | `Web\LocationController@show` | `Locations/Show` | `location`, `packages`, `experiences` |
 | GET | `/packages` | `packages.index` | `Web\PackageController@index` | `Packages/Index` | `packages: PackageCardData[]` |
 | GET | `/packages/{package:slug}` | `packages.show` | `Web\PackageController@show` | `Packages/Show` | `package`, `experiences` |
-| GET | `/packages/{package:slug}/checkout` | `checkout.show` | `Web\CheckoutController@create` | `Checkout/Show` | `package`, `guest`, `blocked`, `account` |
+| GET | `/packages/{package:slug}/checkout` | `checkout.show` | `Web\CheckoutController@create` | `Checkout/Show` | `package`, `guest`, `blocked`, `account`, `prefill` |
 | POST | `/checkout` | `checkout.store` | `Web\CheckoutController@store` | redirect | `StoreBookingRequest` |
 | GET | `/drivers` | `drivers.index` | `Web\DriverDirectoryController` | `Drivers/Index` | `drivers: DriverCardData[]` |
 
 `DriverCardData` is only `id`, `name`, `photo_url`, `rating_avg`, `rating_count` (`Payload::driverPublic`). Email, phone, license, bio, and balance are absent. Admin lists use `DriverAccount` (`Payload::driverAccount`).
 
-`LocationCard` includes `frames` (cover plus gallery URLs). `PackageCardData` includes `frames` the same way. `PackageDetail` also includes `sights`, `activities` (`price` is USD per guest), and `stays` (`discount_percent`). Checkout posts `activity_ids` and `stay_id`. Selected activities are added to `total_price`. The stay is stored as `stay_name` and `stay_discount_percent` on the booking and is not charged on that bill. `BookingCard` returns `extras`, `stay_name`, and `stay_discount_percent`.
+`LocationCard` includes `frames` (cover plus gallery URLs). `PackageCardData` includes `frames` the same way, plus `max_guests`. Checkout accepts optional `travel_date` and `guests` query values and returns them as `prefill`. `PackageDetail` also includes `sights`, `activities` (`price` is USD per guest), and `stays` (`discount_percent`). Checkout posts `activity_ids` and `stay_id`. Selected activities are added to `total_price`. The stay is stored as `stay_name` and `stay_discount_percent` on the booking and is not charged on that bill. `BookingCard` returns `extras`, `stay_name`, and `stay_discount_percent`.
 
 `AdminPackage` includes `sights`, `activities`, and `stays` so the edit form can reload them. `AdminLocation` includes `frames` for the photos already on that destination.
 

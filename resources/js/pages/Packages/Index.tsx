@@ -6,7 +6,7 @@ import type { PackagesIndexProps } from '@/types';
 
 export default function PackagesIndex({ packages }: PackagesIndexProps) {
     const catalog = [...new Set(packages.flatMap((item) => item.frames))];
-    const photos = catalog.length > 0 ? ['/images/packages-hero.jpg', ...catalog] : ['/images/packages-hero.jpg'];
+    const photos = catalog.length > 0 ? ['/images/destinations/nine-arch-train.jpg', ...catalog] : ['/images/destinations/nine-arch-train.jpg'];
     const slides: HeroSlide[] = [
         {
             images: photos,
@@ -38,11 +38,13 @@ export default function PackagesIndex({ packages }: PackagesIndexProps) {
         <PublicLayout>
             <Head title="Packages" />
             <PageHero slides={slides} size="slim" />
-            <div className="mx-auto max-w-6xl px-4 py-12">
-                <div className="grid gap-5 md:grid-cols-2">
-                    {packages.map((item) => (
-                        <PackageCard key={item.id} item={item} />
-                    ))}
+            <div className="bg-[var(--paper)]">
+                <div className="mx-auto max-w-6xl px-4 py-12">
+                    <div className="grid gap-5 md:grid-cols-2">
+                        {packages.map((item) => (
+                            <PackageCard key={item.id} item={item} />
+                        ))}
+                    </div>
                 </div>
             </div>
         </PublicLayout>
